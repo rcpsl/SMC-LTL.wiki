@@ -1,4 +1,4 @@
-In this section, we cover step by step instructions to understand the sample reach-avoid testcase (motionPlanning_test1) and to write new ones. We initially set some of the parameters such as number of robots, safety limit, maximum horizons to run, number of integrators to name a few. Every testcase has an associated workspace. This can be configured as follows
+In this section, we cover step by step instructions to understand the sample reach-avoid testcase (*motionPlanning_test1*) and to write new ones. We initially set some of the parameters such as number of robots, safety limit, maximum horizons to run, number of integrators to name a few. Every testcase has an associated workspace. This can be configured as follows
 
 ### How to define a workspace
 The entire map is divided in to regions which are either free-space or obstacles. In this example, we have a total of 9 regions (0-8 for python). They are defined by their x and y positions.  A sample map indexing for 9 regions is as follows
@@ -15,6 +15,7 @@ Here xmin, xmax define the width and ymin, ymax define the height of the region.
 ```
 adjacents.append([0, 1, 3])
 ```
+![](figures/reach_avoid_workspace.png)
 
 ### How to define robot start and goal positions?
 
