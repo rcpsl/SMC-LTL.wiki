@@ -14,3 +14,10 @@ Once we install the above dependencies, run the following command to clone the r
 git clone https://github.com/rcpsl/Multirobot-Motion-Planner.git
 cd Multirobot-Motion-Planner
 ```
+
+## Understanding the package contents
+
+Once we clone the package, we see the following folders and scripts.
+- solver : This folder contains the SMConvexSolver file.
+- MultiRobotMotionPlanner.py : This file contains the MultiRobotMotionPlanner implementation. 
+- TestcaseExample.py : This file contains sample testcases for reach avoid and LTL specification objective. 
