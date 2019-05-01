@@ -1,0 +1,1 @@
+This page explains the MultiRobotMotionPlanner class by going over some of the important functions and parameters. 
