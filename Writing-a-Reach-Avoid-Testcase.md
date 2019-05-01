@@ -7,19 +7,25 @@ The entire map is divided in to regions which are either free-space or obstacles
 1 4 7
 0 3 6
 ```
+The obstacle regions are defined using an array of booleans as follows using the variable *obstacleRegions*
+```
+obstacleRegions         = [True,False,True,False,False,False,True,False,True]
+```
 We can add a region as follows (*regionCorners* variable stores the list of regions)
 ```
 regionCorners.append({'xmin': 0.0, 'xmax': 1.0, 'ymin': 0.0, 'ymax': 2.0})      # region 0
 ```
-Here xmin, xmax define the width and ymin, ymax define the height of the region. Similarly we can define other regions. Next we define an adjacency list where we give the relation of each region with other 4 connected neighbouring regions. The adjacency list for region 0 is given as (here *adjacents* stores the list of adjacent regions). 
+Here xmin, xmax define the width and ymin, ymax define the height of the region. Similarly we can define other regions. Next we define an adjacency list where we give the relation of each region with other 4 connected neighboring regions. The adjacency list for region 0 is given as (here *adjacents* stores the list of adjacent regions). 
 ```
 adjacents.append([0, 1, 3])
 ```
-![](figures/reach_avoid_workspace.png)
+<img src="https://github.com/rcpsl/Multirobot-Motion-Planner/blob/rohit-dev/figures/reach_avoid_workspace.png" width="500" align="center"/>
+
+All this information(adjacency, region corners, x and y limits) is stored in the variable *workspace*.
 
 ### How to define robot start and goal positions?
 
-Once we define the workspace, we need to specify the robot start and goal positions. To specify either, we give the x and y co-ordinate along with the correspinding region index. This can be done as follows for initial state
+Once we define the workspace, we need to specify the robot start and goal positions. To specify either, we give the x and y co-ordinate along with the corresponding region index. This can be done as follows for initial state
 ```
 robotsInitialState.append({'x0': 0.0, 'y0': 2.5, 'region': 1})
 ```
@@ -36,15 +42,27 @@ inputConstraints.append({'uxMax': inputLimit, 'uxMin': -1 * inputLimit,
 
 ### Running the solver
 
-We first create an instance of the solver by specifying the number of horizons, number of robots, workspace and number of integrators.
+We now run our motion planner for horizons from 3 to the maximum number specified at the beginning. First we create an instance of the solver by specifying the number of horizons, number of robots, workspace and number of integrators.
 ```
 solver = MultiRobotMotionPlanner(horizon, numberOfRobots, workspace, numberOfIntegrators)
 ```
 
 We then call the *solve* method which gives us the robot trajectory. The *solve* method will run until it finds a solution (the number of horizons bounded by the maximum value). 
+```
+robotsTrajectory, loopIndex, counter_examples = solver.solve(robotsInitialState, robotsGoalState, inputConstraints, Ts, safetyLimit, dwell)
+```
+Once the trajectory is obtained, we plot it using the function *__animateTrajectories* in an infinite loop by passing the workspace and trajectory along with the safety limit and loop index as parameters shown below.
+```
+__animateTrajectories(robotsTrajectory, loopIndex, safetyLimit, workspace)
+```
+Following video shows the two robots executing the above calculated trajectory.
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=2-dmPMineF0
+" target="_blank"><img src="http://img.youtube.com/vi/2-dmPMineF0/0.jpg" 
+alt="IMAGE ALT TEXT HERE" width="500" height="500" border="10" /></a>
+
 
 ### Complete testcase
-The entire testcase is as follows
+The entire testcase function is as follows
 
 ```
 def motionPlanning_test1():
@@ -156,3 +174,4 @@ def motionPlanning_test1():
 
     __animateTrajectories(robotsTrajectory, loopIndex, safetyLimit, workspace)
 ```
+
