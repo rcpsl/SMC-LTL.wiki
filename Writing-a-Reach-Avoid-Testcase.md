@@ -61,7 +61,24 @@ Following video shows the two robots executing the above calculated trajectory.
 alt="IMAGE ALT TEXT HERE" width="500" height="500" border="10" /></a>
 
 
-### Complete testcase
+### Running the complete testcase
+To run the testcase without arguments, run the following command in the terminal
+```shell
+cd Multirobot-Motion-Planner/
+python TestcaseExample.py
+```
+TestcaseExample.py takes in the following arguments
+* --mode : Choose between Reach-avoid and LTL. Default: 0 (Reach-avoid)
+* --save_animation : Save the animation locally. Default: False
+* --show_trajectory : Plot the trajectory of the robots. Default: False
+* --animation_name : Name of the animation file. Default: animation.mp4
+
+An example command would be
+
+```shell
+python TestcaseExample.py --save_animation True --show_trajectory True
+```
+
 The entire testcase function is as follows
 
 ```python
