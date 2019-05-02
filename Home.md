@@ -8,7 +8,7 @@ This repository contains code for multi-robot motion planning from Linear Tempor
    * [How to define a workspace](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Writing-a-Reach-Avoid-Testcase#how-to-define-a-workspace)
    * [How to define robot start and goal positions?](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Writing-a-Reach-Avoid-Testcase#how-to-define-robot-start-and-goal-positions)
    * [Running the solver](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Writing-a-Reach-Avoid-Testcase#running-the-solver)
-   * [Complete testcase](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Writing-a-Reach-Avoid-Testcase#complete-testcase)
+   * [Running the complete testcase](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Writing-a-Reach-Avoid-Testcase#running-the-complete-testcase)
 
 * [Understanding MultiRobot Motion Planner](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Understanding-MultiRobot-Motion-Planner): This page goes over some of the functions and parameters for the motion planner.
    * [Solve For A Particular Horizon](https://github.com/rcpsl/Multirobot-Motion-Planner/wiki/Understanding-MultiRobot-Motion-Planner#solve-for-a-particular-horizon)
