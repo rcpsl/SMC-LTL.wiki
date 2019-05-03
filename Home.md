@@ -1,4 +1,4 @@
-Welcome to the SMC-LTL:SMC based LTL MultiRobot Motion Planner wiki! 
+Welcome to the SMC-LTL : SMC based LTL MultiRobot Motion Planner wiki! 
 
 This repository contains code for SMC-Based LTL MultiRobot Motion Planner. Motion planning objective for two scenarios using reach-avoid and LTL specification are also provided as testcase examples. 
 
