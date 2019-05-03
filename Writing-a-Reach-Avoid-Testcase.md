@@ -64,7 +64,7 @@ alt="IMAGE ALT TEXT HERE" width="500" height="500" border="10" /></a>
 ### Running the complete testcase
 To run the testcase without arguments, run the following command in the terminal
 ```shell
-cd Multirobot-Motion-Planner/
+cd SMC-LTL/
 python TestcaseExample.py
 ```
 TestcaseExample.py takes in the following arguments
