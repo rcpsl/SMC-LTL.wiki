@@ -11,8 +11,8 @@ This tool is written in Python 2.7. The following dependencies need to be instal
 Once we install the above dependencies, run the following command to clone the repository. 
 
 ```
-git clone https://github.com/rcpsl/Multirobot-Motion-Planner.git
-cd Multirobot-Motion-Planner
+git clone https://github.com/rcpsl/SMC-LTL.git
+cd SMC-LTL
 ```
 
 ## Understanding the package contents
